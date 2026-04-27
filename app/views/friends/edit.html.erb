@@ -8,5 +8,6 @@
 
 <div>
   <%= link_to "Show this friend", @friend, class:"btn btn-secondary" %>
+  <%= button_to "Delete", @friend, method: :delete, data: { turbo_confirm: "¿Estás seguro?" }, class:"btn btn-danger mt-2" %>
   <%= link_to "Back to friends", friends_path, class:"btn btn-dark" %>
 </div>

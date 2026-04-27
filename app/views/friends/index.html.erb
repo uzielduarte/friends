@@ -1,31 +1,35 @@
 <% content_for :title, "Friends" %>
 
-<table class="table table-striped table-bordered table-hover">
-  <thead class="thead-dark">
-    <tr>
-      <th>First name</th>
-      <th>Last name</th>
-      <th>Email</th>
-      <th>Phone</th>
-      <th>Twitter</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
-
-  <tbody>
-    <% @friends.each do |friend| %>
+<% if user_signed_in? %>
+  <table class="table table-striped table-bordered table-hover">
+    <thead class="thead-dark">
       <tr>
-        <td><%= friend.first_name %></td>
-        <td><%= friend.last_name %></td>
-        <td><%= friend.email %></td>
-        <td><%= friend.phone %></td>
-        <td><%= friend.twitter %></td>
-        <td><%= link_to "Show", friend %></td>
-        <td><%= link_to "Edit", edit_friend_path(friend) %></td>
-        <td><%= button_to "Delete", friend, method: :delete, data: { turbo_confirm: "¿Estás seguro?" }, class:"btn btn-danger mt-2" %></td>
+        <th>Full name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Twitter</th>
+        <th></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
 
-<%= link_to "New friend", new_friend_path, class:"btn btn-primary" %>
+    <tbody>
+      <% @friends.each do |friend| %>
+        <tr>
+          <td>
+            <%= link_to "#{friend.first_name} #{friend.last_name}", friend %>
+          </td>
+          <td><%= friend.email %></td>
+          <td><%= friend.phone %></td>
+          <td><%= friend.twitter %></td>
+          <td><%= button_to "Delete", friend, method: :delete, data: { turbo_confirm: "¿Estás seguro?" }, class:"btn btn-danger mt-2" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= link_to "New friend", new_friend_path, class:"btn btn-primary" %>
+<% else %>
+  <h1>Home page</h1>
+
+  <p>This is</p>
+<% end %>
